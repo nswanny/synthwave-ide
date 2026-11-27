@@ -1,0 +1,53 @@
+{
+  "name": "synthwave-ide",
+  "productName": "Synthwave IDE",
+  "version": "1.0.0",
+  "description": "A neon, VS Code-style Python IDE with a terminal, Git/GitHub integration and free AI agents.",
+  "main": "main.js",
+  "author": "Synthwave IDE",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never",
+    "dist:portable": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.synthwave.ide",
+    "productName": "Synthwave IDE",
+    "copyright": "MIT License",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Synthwave IDE",
+      "artifactName": "SynthwaveIDE-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "SynthwaveIDE-Portable-${version}.exe"
+    }
+  }
+}
